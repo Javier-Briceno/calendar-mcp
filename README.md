@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/Javier-Briceno/calendar-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/Javier-Briceno/calendar-mcp/actions/workflows/tests.yml)
 
-A local MCP server for Google Calendar. It reads the calendars the account can access and changes events only in the one named at startup. One process per account.
+A local MCP server that lets an AI assistant read your Google calendars and change events in one of them. You choose that calendar at startup. Each account runs its own process.
 
 ## Example
 
@@ -16,9 +16,9 @@ series (RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=10). To delete one date, use that
 date's id from list_events. To delete every date, pass whole_series=True.
 ```
 
-## Who enforces the limit
+## How changes stay in one calendar
 
-Google's permission to change events (`calendar.events`) covers **all** calendars of the account; this server does not ask for anything narrower. The limit to one calendar is enforced by this server's code: no write tool takes a calendar id. Anyone who holds the token file is not bound by it.
+The tools that change events do not accept a calendar id, so they always use the calendar chosen at startup. Google does not enforce this. The permission the server asks for (`calendar.events`) covers **all** calendars of the account, and anyone with the token file could change any of them.
 
 ## Tools
 
@@ -58,7 +58,7 @@ Without `--calendar` (or the variable `CALENDAR_MCP_WRITABLE`) the write tools r
 uv run --locked python -m pytest tests -q
 ```
 
-35 test cases (34 test functions) passed on 2026-12-22. They cover dates, the choice of calendar, series rules and tool errors. None contacts Google.
+35 tests passed on 2026-12-23. They cover dates, the choice of calendar, series rules and tool errors. None contacts Google.
 
 ## Limits
 
@@ -70,7 +70,7 @@ uv run --locked python -m pytest tests -q
 
 ## Use of AI
 
-I use AI coding assistants to draft and revise code; most commits in the private development history were co-authored by one. I define the requirements and limits, and check the changes with tests. This repository starts from a clean copy.
+Most of the code was written with AI coding assistants. This repository starts from a clean copy, so it does not include the earlier commits.
 
 ## Licence
 
