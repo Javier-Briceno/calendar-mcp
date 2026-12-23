@@ -18,13 +18,13 @@ date's id from list_events. To delete every date, pass whole_series=True.
 
 ## How changes stay in one calendar
 
-The tools that change events do not accept a calendar id, so they always use the calendar chosen at startup. Google does not enforce this. The permission the server asks for (`calendar.events`) covers **all** calendars of the account, and anyone with the token file could change any of them.
+The tools that change events do not accept a calendar id, so they always use the calendar chosen at startup. Google does not enforce this. The permission the server asks for (`calendar.events`) covers **all** calendars of the account, and anyone with the token file could change events in every calendar the account can edit.
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
-| `whoami`, `list_calendars` | Account, writable calendar, granted scopes, all calendar ids |
+| `whoami`, `list_calendars` | Account, writable calendar, granted scopes, calendar ids (first page of Google's list) |
 | `list_events` | A time window, earliest first; repeating events as single dates |
 | `create_event` | In the writable calendar. `repeat` takes a rule such as `FREQ=WEEKLY;BYDAY=MO,TH;COUNT=10` |
 | `update_event`, `delete_event` | In the writable calendar. A whole series needs `whole_series=true` |
@@ -63,7 +63,7 @@ uv run --locked python -m pytest tests -q
 ## Limits
 
 - A time without an offset is read in the time zone of the computer running the server, not of the calendar.
-- A series must have `COUNT` or `UNTIL`; their size is not limited. `update_event` cannot change the rule.
+- A series must have `COUNT` or `UNTIL`. The server sets no maximum number of dates. `update_event` cannot change the rule.
 - Deleted events stay in the calendar's bin for about 30 days.
 - Used on Windows. On Linux only the tests are checked.
 - Event text goes to whatever model your MCP client uses, and an invitation can contain instructions aimed at that model.

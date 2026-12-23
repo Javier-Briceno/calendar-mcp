@@ -26,7 +26,7 @@ FREQ=WEEKLY;BYDAY=MO,TH;UNTIL=20261220
 ```
 
 A rule without `FREQ`, or without `COUNT` or `UNTIL`, is refused before anything
-is sent: an endless series fills a calendar for good. The server does not check
+is sent, so a series always has an end. The server does not check
 the rest of the rule; Google does.
 
 ## `whole_series`
